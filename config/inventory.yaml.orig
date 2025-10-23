@@ -1,0 +1,21 @@
+
+targets:
+  - name: lab-hpe-01
+    bmc_host: 10.10.0.11
+    bmc_type: hpe_ilo
+    image_url: http://iso:8080/isos/ubuntu-24.04.1-live-server-amd64.iso
+    boot: cd  # ISO virtual media only
+    reset_type: ForceRestart
+    unattended:
+      type: cloud-init
+      url: http://iso:8080/templates/cloud-init/user-data
+
+  - name: lab-hpe-02
+    bmc_host: 10.10.0.12
+    bmc_type: hpe_ilo
+    image_url: http://iso:8080/isos/rhel-9.4-x86_64-dvd.iso
+    boot: cd  # ISO virtual media only
+    reset_type: ForceRestart
+    unattended:
+      type: kickstart
+      url: http://iso:8080/templates/kickstart/ks.cfg

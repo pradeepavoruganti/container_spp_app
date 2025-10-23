@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  iso:
+    image: httpd:alpine
+    container_name: os_iso
+    restart: unless-stopped
+    volumes:
+      - ./isos:/usr/local/apache2/htdocs/isos:ro
+      - ./templates:/usr/local/apache2/htdocs/templates:ro
+    ports:
+      - "${ISO_HTTP_PORT-8080}:80"
+    networks: [osnet]
+
+  provisioner:
+    build:
+      context: ./services/provisioner
+      dockerfile: Dockerfile
+    container_name: os_provisioner
+    restart: "no"
+    env_file:
+      - .env
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      - iso
+    networks: [osnet]
+    entrypoint: ["python", "-u", "app.py"]
+
+networks:
+  osnet:
+    driver: bridge
+

@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  iso:
+    image: httpd:alpine
+    container_name: os_iso
+    restart: unless-stopped
+    # Serve static files from /usr/local/apache2/htdocs
+    volumes:
+      - ./isos:/usr/local/apache2/htdocs/isos:ro
+      - ./templates:/usr/local/apache2/htdocs/templates:ro
+      # Optional: mount a custom Apache config that enables directory listings explicitly
+      # - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+    ports:
+      - "${ISO_HTTP_PORT-8080}:80"
+    networks: [osnet]
+      provisioner:
+    build:
+      context: ./services/provisioner
+      dockerfile: Dockerfile
+    container_name: os_provisioner
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      # exact names your app complains about (lowercase)
+      host: ${host}
+      user: ${user}
+      password: ${password}
+      iso: ${iso}
+      # uppercase + common aliases (covers other parsers)
+      HOST: ${host}
+      USER: ${user}
+      PASSWORD: ${password}
+      ISO: ${iso}
+      ILO_HOST: ${host}
+      ISO_URL: ${iso}
+      LOG_LEVEL: ${PROVISIONER_LOG_LEVEL-INFO}
+      VERIFY_TLS: ${VERIFY_TLS-false}
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      - iso
+    networks: [osnet]
+    entrypoint: ["python", "-u", "app.py"]
+
+networks:
+  osnet:
+    driver: bridge

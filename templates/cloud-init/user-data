@@ -1,0 +1,20 @@
+
+#cloud-config
+preserve_hostname: false
+hostname: osc-node
+users:
+  - name: dev
+    groups: [sudo]
+    lock_passwd: false
+    passwd: "$6$rounds=4096$Qk6eX0lq$g9f3Gg4mO4lX2hJ5Xv8kqvKkO1lqz0M6YtMIq2Hq9p9WZb1"
+    shell: /bin/bash
+ssh_pwauth: true
+disable_root: false
+chpasswd:
+  expire: false
+package_update: true
+packages:
+  - openssh-server
+runcmd:
+  - [ bash, -lc, "echo 'Provisioned via os_containers' | tee /etc/motd" ]
+final_message: "The system is finally up, after $UPTIME seconds"

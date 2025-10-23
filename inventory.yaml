@@ -1,0 +1,21 @@
+servers:
+  - name: web-01
+    ilo_host: 10.17.68.186
+    ilo_user: admin
+    ilo_password: HPEpassw0rd!
+    iso_url: http://iso/isos/spp.iso
+    verify_tls: false
+    boot_once: true
+    reboot: true
+    dry_run: false
+
+  - name: web-02
+    ilo_host: 10.17.68.187
+    ilo_user: admin
+    ilo_password: HPEpassw0rd!
+    iso_url: http://iso/isos/spp.iso
+    verify_tls: false
+    boot_once: true
+    reboot: true
+    dry_run: false
+  
