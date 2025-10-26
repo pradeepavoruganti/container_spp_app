@@ -40,7 +40,7 @@ def parse_args():
     args.user      = args.user      or os.getenv("ILO_USER", "Administrator")
     args.password  = args.password  or os.getenv("ILO_PASSWORD")
     args.iso       = args.iso       or os.getenv("SPP_ISO_URL")
-    verify_tls_env = bool_env("VERIFY_TLS", True)
+    verify_tls_env = bool_env("VERIFY_TLS", False)
     boot_once_env  = bool_env("BOOT_ONCE", False)
     reboot_env     = bool_env("REBOOT", False)
     dry_run_env    = bool_env("DRY_RUN", False)

@@ -1,0 +1,23 @@
+Server1:
+  ilo_host: 10.17.68.186
+  user: admin
+  password: HPEpassw0rd!
+  iso_url: http://os_iso/isos/spp.iso
+  VERIFY_TLS: false
+  BOOT_ONCE: false
+  REBOOT: false
+  DRY_RUN: false
+  ISO_HTTP_PORT: 8080
+  PROVISIONER_LOG_LEVEL: INFO
+
+Server2:
+  ilo_host: 10.17.68.187
+  user: admin
+  password: HPEpassw0rd!
+  iso_url: http://os_iso/isos/spp.iso
+  VERIFY_TLS: false
+  BOOT_ONCE: false
+  REBOOT: false
+  DRY_RUN: false
+  ISO_HTTP_PORT: 8080
+  PROVISIONER_LOG_LEVEL: INFO
